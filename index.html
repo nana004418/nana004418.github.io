@@ -4,123 +4,413 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <style>
-
-        h1
-        {
-        font-size:4em;
-        text-align:center;
-        color:pink;
+        /* 颜色方案 */
+        :root {
+            --primary-pink: #ff8fab;
+            --secondary-pink: #ffb3c6;
+            --light-pink: #ffd1dc;
+            --dark-pink: #e57373;
+            --purple: #d8b4fe;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text: #495057;
         }
 
-        h2{
-        text-align:center;
-        font-size:3em;
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        h3{
-        text-align:center;
-        font-size:2.5em;
-        color:pink;
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-gray) 100%);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
         }
-        .zp{
-        display:block;
-        margin:0 auto;
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
         }
-        p{
-        font-size:1.5em;
+
+        /* 标题样式 */
+        h1 {
+            font-size: 3.5em;
+            text-align: center;
+            color: var(--primary-pink);
+            padding: 40px 20px 20px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
-        ul{
-         font-size:1.8em;
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            color: var(--dark-gray);
+            padding: 30px 20px 15px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 3px solid var(--secondary-pink);
+            display: inline-block;
+            width: auto;
         }
-        p.mbti{
-        text-align:center;
-        font-size:1.5em;
+
+        h3 {
+            text-align: center;
+            font-size: 2em;
+            color: var(--dark-pink);
+            padding: 20px;
+            margin-bottom: 25px;
+            font-weight: 500;
         }
+
+        /* 卡片样式 */
+        .section {
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 图片样式 */
+        .zp {
+            display: block;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .zp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 图片网格 */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            justify-items: center;
+        }
+
+        .image-grid img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            object-fit: cover;
+        }
+
+        .image-grid img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        /* 文本样式 */
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        ul {
+            font-size: 1.2em;
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        ul li {
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: var(--dark-gray);
+            position: relative;
+            padding-left: 25px;
+            display: inline-block;
+            margin-right: 30px;
+        }
+
+        ul li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            color: var(--primary-pink);
+        }
+
+        p.mbti {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--purple);
+            margin: 20px 0;
+        }
+
+        /* 链接样式 */
         a {
-        color: pink;
-        text-decoration: none;
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px;
         }
-    table {
-        width: 100%; /* 宽度占满 */
-        text-align:center;
-        border-collapse: collapse; /* 合并边框 */
+
+        a:hover {
+            color: var(--primary-pink);
+            text-decoration: underline;
+            transform: translateY(-2px);
+        }
+
+        /* 表格样式 */
+        table {
+            width: 80%;
+            margin: 30px auto;
+            text-align: center;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
         td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd; /* 底部边框 */
-            text-align: center; /* ⽂字居中 */
+            padding: 15px;
+            border-bottom: 1px solid var(--medium-gray);
+            text-align: center;
+            font-size: 1.1em;
+            background-color: var(--white);
         }
-        tr:hover {
-        background-color: pink; /* ⿏标悬停⾏变⾊ */
+
+        tr:last-child td {
+            border-bottom: none;
         }
-    }
-    body{
-        background-color: #f1f1f1;
-        padding:180px;
+
+        tr:hover td {
+            background-color: var(--light-pink);
+            color: var(--dark-gray);
+            transition: background-color 0.3s ease;
         }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+                padding: 20px 10px;
+            }
+
+            h2 {
+                font-size: 2em;
+                padding: 20px 10px 10px;
+            }
+
+            h3 {
+                font-size: 1.5em;
+                padding: 15px 10px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            table {
+                width: 95%;
+            }
+
+            p {
+                font-size: 1.1em;
+                padding: 0 10px;
+            }
+
+            ul li {
+                display: block;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* 分隔线 */
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-pink), transparent);
+            margin: 30px 0;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 首字母放大 */
+        p:first-letter {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary-pink);
+            margin-right: 2px;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
     </style>
 </head>
 <body>
-<h1>
-    欢迎来到Nana的个人主页<hr>
-</h1>
-<h2>
-    关于我
-</h2>
-<h3 class="1">我的美照</h3>
-<img src="copy_D20348E8-DFB4-4EA1-863F-02C6D192B1DB.GIF" alt="我的照片" width="200" class="zp"><br>
-<img src="copy_6061CB93-D6AA-4581-8740-A33B6C704454.GIF" alt="我的照片" width="200" class="zp"><br>
-<img src="2ffcd445d2d881eb6f5c79a9682b9d1a.jpg" alt="我的照片" width="200" class="zp"><br>
-<img src="e346e852994cbe717f50a1be00948fdd.jpg" alt="我的照片" width="200" class="zp"><br>
-<h3>自我介绍</h3>
-<p>
-    我差不多就是这样的人，平时可以和你开玩笑非常随和， 但是如果你触碰到我的逆鳞我就会让你知道什么是真正的黑暗。 我从来不缺雷霆手段也不缺菩萨心肠，我心中有佛也有魔， 但我把魔深深的封印起来了，只剩下佛了，我本想以菩萨心肠面对所有人， 可是有些人非要我把心中的魔解除封印，那我想问问你们，当你们面对一个真正的魔现世，你们还镇的住吗？
-</p>
-<h3>我的爱好</h3>
-<ul>
-    <li>摄影、剪辑</li><br><br>
-    <img src="zp.jpg" width="200">
-    <img src="zp2.jpg" width="200">
-    <img src="zp3.jpg" width="200"><br><br>
-    <li>live house</li><br><br>
-    <img src="ty.jpg" width="200">
-    <img src="xzq.jpg" width="200">
-        <img src="hbh.jpg" width="200">
-        <img src="cl.jpg" width="200"><br><br>
-    <li>旅行</li><br><br>
-        <img src="dl.jpg" width="200">
-<img src="wh.jpg" width="200">
-<img src="sy.jpg" width="200"><br><br>
-</ul>
-<h3>我的<strong>mbti</h3>
-<p class="mbti">INFJ绿老头</p><br><img src="b3f63c7cb14ccedc7c58abdabbb01b94.png" alt="我的照片" width="100" class="zp">
-<h3>我的宝宝</h3>
- <img src="bb1.jpg" width="200">
-<img src="bb2.jpg" width="200">
-<img src="bb3.jpg" width="200">
-<img src="bb4.jpg" width="200">
-<h3>我的学校</h3>
-<a href="https://www.cqjtu.edu.cn/">点击访问重庆交通大学官网<br><br>
-</a>
- <img src="xx1.jpg" width="200">
-<img src="xx2.jpg" width="200">
-<img src="xx3.jpg" width="200">
+    <div class="container">
+        <h1>
+            欢迎来到Nana的个人主页
+            <hr>
+        </h1>
 
-<h3>联系我</h3>
-<table border="1px">
-    <tr>
-        <th>联系方式</th>
-        <th>内容</th>
-    </tr>
-    <tr>
-        <td>电话</td>
-        <td>18983482069</td>
-    </tr>
-    <tr>
-        <td>微信</td>
-        <td>Gem52148</td>
-    </tr>
-     <tr>
-        <td>邮箱</td>
-        <td>718844586@qq.com</td>
-    </tr>
+        <div class="section">
+            <h2>关于我</h2>
+            <h3>我的美照</h3>
+            <div class="image-grid">
+                <img src="copy_D20348E8-DFB4-4EA1-863F-02C6D192B1DB.GIF" alt="我的照片" class="zp">
+                <img src="copy_6061CB93-D6AA-4581-8740-A33B6C704454.GIF" alt="我的照片" class="zp">
+                <img src="2ffcd445d2d881eb6f5c79a9682b9d1a.jpg" alt="我的照片" class="zp">
+                <img src="e346e852994cbe717f50a1be00948fdd.jpg" alt="我的照片" class="zp">
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>自我介绍</h3>
+            <p>
+                我差不多就是这样的人，平时可以和你开玩笑非常随和， 但是如果你触碰到我的逆鳞我就会让你知道什么是真正的黑暗。 我从来不缺雷霆手段也不缺菩萨心肠，我心中有佛也有魔， 但我把魔深深的封印起来了，只剩下佛了，我本想以菩萨心肠面对所有人， 可是有些人非要我把心中的魔解除封印，那我想问问你们，当你们面对一个真正的魔现世，你们还镇的住吗？
+            </p>
+        </div>
+
+        <div class="section">
+            <h3>我的爱好</h3>
+            <ul>
+                <li>摄影、剪辑</li>
+                <div class="image-grid">
+                    <img src="zp.jpg" alt="摄影作品">
+                    <img src="zp2.jpg" alt="摄影作品">
+                    <img src="zp3.jpg" alt="摄影作品">
+                </div>
+
+                <li>live house</li>
+                <div class="image-grid">
+                    <img src="ty.jpg" alt="live house">
+                    <img src="xzq.jpg" alt="live house">
+                    <img src="hbh.jpg" alt="live house">
+                    <img src="cl.jpg" alt="live house">
+                </div>
+
+                <li>旅行</li>
+                <div class="image-grid">
+                    <img src="dl.jpg" alt="旅行照片">
+                    <img src="wh.jpg" alt="旅行照片">
+                    <img src="sy.jpg" alt="旅行照片">
+                </div>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>我的MBTI</h3>
+            <p class="mbti">INFJ绿老头</p>
+            <img src="b3f63c7cb14ccedc7c58abdabbb01b94.png" alt="INFJ" class="zp">
+        </div>
+
+        <div class="section">
+            <h3>我的宝宝</h3>
+            <div class="image-grid">
+                <img src="bb1.jpg" alt="我的宝宝">
+                <img src="bb2.jpg" alt="我的宝宝">
+                <img src="bb3.jpg" alt="我的宝宝">
+                <img src="bb4.jpg" alt="我的宝宝">
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>我的学校</h3>
+            <a href="https://www.cqjtu.edu.cn/" target="_blank">点击访问重庆交通大学官网</a>
+            <div class="image-grid">
+                <img src="xx1.jpg" alt="学校照片">
+                <img src="xx2.jpg" alt="学校照片">
+                <img src="xx3.jpg" alt="学校照片">
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>联系我</h3>
+            <table>
+                <tr>
+                    <th>联系方式</th>
+                    <th>内容</th>
+                </tr>
+                <tr>
+                    <td>电话</td>
+                    <td>18983482069</td>
+                </tr>
+                <tr>
+                    <td>微信</td>
+                    <td>Gem52148</td>
+                </tr>
+                <tr>
+                    <td>邮箱</td>
+                    <td>718844586@qq.com</td>
+                </tr>
+            </table>
+        </div>
+    </div>
 </body>
 </html>
